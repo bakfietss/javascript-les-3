@@ -9,6 +9,22 @@
 // getEmailDomain("t.mellink@novi.nl") geeft novi.nl
 // getEmailDomain("a.wiersma@outlook.com") geeft outlook.com
 
+const emails = [
+    "n.eeken@novi-education.nl",
+    "t.mellink@novi.nl",
+    "a.wiersma@outlook.com",
+    "novi.nlaapjesk@outlook.com",
+    "a.wiersma@outlook.com"
+];
+
+function getEmailDomain(email) {
+    const domain = email.split("@");   // splits de string in 2 stukken
+    return domain[1];                  // geef het deel NA de @ terug
+}
+
+for (let i = 0; i < emails.length; i++) {
+    console.log(getEmailDomain(emails[i]));
+}
 
 
 
@@ -20,7 +36,23 @@
 // typeOfEmail("novi.nlaapjesk@outlook.com") geeft geeft "Extern" <-- deze moet het ook doen!
 // typeOfEmail("a.wiersma@outlook.com") geeft "Extern"
 
+// Opdracht 1 & 2 samengevoegd
 
+function typeOfEmail(email) {
+    const domain = getEmailDomain(email);
+
+    if (domain === "novi-education.nl") {
+        return emails + " - Student";
+    } else if (domain === "novi.nl") {
+        return emails + " - Medewerker";
+    } else {
+        return emails + " - Extern";
+    }
+}
+
+for (let i = 0; i < emails.length; i++) {
+    console.log(typeOfEmail(emails[i]));
+}
 
 /* Opdracht  3 */
 // Schrijf een functie genaamd checkEmailValidity, die een emailadres verwacht en checkt of het emailadres valide is. De functie returned true of false, afhankelijk van de uitkomst.
@@ -34,3 +66,27 @@
 // checkEmailValidity("n.eekenanovi.nl") geeft false - want geen @
 // checkEmailValidity("n.eeken@novinl.") geeft false - want de punt mag niet als laatst
 // checkEmailValidity("tessmellink@novi,nl") geeft false - want er staat een komma in
+
+const emails3 = [
+    "n.eeken@novi.nl",
+    "tessmellink@novi.nl",
+    "n.eekenanovi.nl",
+    "n.eeken@novinl.",
+    "tessmellink@novi,nl",
+    ] ;
+
+function checkEmailValidity(email) {
+    if (email.includes("@") === false) {
+        return false;
+    }
+
+    if (email.includes(",") || email.endsWith(".")) {
+        return false;
+    }
+
+    return true;
+}
+
+for (let i = 0; i < emails3.length; i++) {
+    console.log(emails3[i], checkEmailValidity(emails3[i]));
+}
